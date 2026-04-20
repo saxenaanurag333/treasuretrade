@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TreasureTrade — India's Premium Recommerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C; --gold-l: #E8C87A; --gold-d: #8B6914; --gold-faint: rgba(201,168,76,0.08);
+    --bg: #06060A; --bg2: #0C0C12; --bg3: #12121A; --bg4: #18181F;
+    --text: #F0EAD6; --text2: #9A8A6A; --text3: #5A4E38; --text4: #3A3228;
+    --border: rgba(201,168,76,0.12); --border2: rgba(201,168,76,0.25); --border3: rgba(201,168,76,0.4);
+    --red: #E05252; --green: #52C47A;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; cursor: none; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: none; }
+
+  /* CUSTOM CURSOR */
+  #cursor { position:fixed; width:10px; height:10px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform 0.1s, width 0.3s, height 0.3s, background 0.3s; }
+  #cursor-ring { position:fixed; width:36px; height:36px; border:0.5px solid var(--gold); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s; opacity:0.5; }
+  body:hover #cursor { opacity:1; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; border-bottom:0.5px solid var(--border); backdrop-filter:blur(24px); background:rgba(6,6,10,0.8); transition:background 0.3s; }
+  .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:600; letter-spacing:4px; color:var(--gold); }
+  .nav-logo span { font-weight:300; font-style:italic; }
+  .nav-links { display:flex; gap:2.5rem; font-size:0.72rem; letter-spacing:2px; color:var(--text3); }
+  .nav-links a { transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-right { display:flex; align-items:center; gap:1rem; }
+  .nav-btn { font-size:0.68rem; letter-spacing:2px; font-weight:500; padding:0.55rem 1.4rem; border:0.5px solid var(--border2); color:var(--text2); background:transparent; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .nav-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .nav-btn.solid { background:var(--gold); color:#06060A; border-color:var(--gold); font-weight:500; }
+  .nav-btn.solid:hover { background:var(--gold-l); }
+
+  /* PAGE SECTIONS */
+  .page { display:none; }
+  .page.active { display:block; }
+
+  /* ===== LANDING ===== */
+  /* HERO */
+  .hero { min-height:100vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:7rem 3rem 4rem; }
+  .hero-particles { position:absolute; inset:0; overflow:hidden; }
+  .particle { position:absolute; opacity:0; animation:particle-fall linear infinite; font-size:1.5rem; user-select:none; pointer-events:none; }
+  @keyframes particle-fall { 0%{transform:translateY(-80px) rotate(0deg);opacity:0} 10%{opacity:0.55} 85%{opacity:0.2} 100%{transform:translateY(110vh) rotate(25deg);opacity:0} }
+  .hero-glow { position:absolute; top:-20%; left:50%; transform:translateX(-50%); width:700px; height:700px; background:radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%); pointer-events:none; }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:80px 80px; opacity:0.4; }
+  .hero-grid::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%, transparent 30%, var(--bg) 80%); }
+  .hero-inner { position:relative; z-index:1; text-align:center; max-width:1000px; margin:0 auto; }
+  .hero-eyebrow { display:inline-flex; align-items:center; gap:0.8rem; border:0.5px solid var(--border2); padding:0.4rem 1.2rem; font-size:0.62rem; letter-spacing:3.5px; color:var(--gold); margin-bottom:2.5rem; animation:fadeUp 0.8s ease 0.2s both; }
+  .hero-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,11vw,9.5rem); font-weight:300; line-height:0.88; letter-spacing:-1px; margin-bottom:2rem; animation:fadeUp 0.8s ease 0.4s both; }
+  .hero-title .line1 { display:block; color:var(--text); }
+  .hero-title .line2 { display:block; color:var(--gold); font-style:italic; }
+  .hero-title .line3 { display:block; color:var(--text3); font-size:0.45em; letter-spacing:8px; font-style:normal; font-weight:300; margin-top:0.5rem; }
+  .hero-desc { font-size:0.95rem; color:var(--text2); line-height:1.9; max-width:500px; margin:0 auto 3rem; font-weight:300; animation:fadeUp 0.8s ease 0.6s both; }
+  .hero-ctas { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:fadeUp 0.8s ease 0.8s both; margin-bottom:5rem; }
+  .btn-primary { background:var(--gold); color:#06060A; padding:1rem 2.8rem; font-size:0.72rem; letter-spacing:2.5px; font-weight:500; border:none; font-family:'DM Sans',sans-serif; transition:all 0.3s; position:relative; overflow:hidden; }
+  .btn-primary::after { content:''; position:absolute; top:50%; left:50%; width:0; height:0; background:rgba(255,255,255,0.2); border-radius:50%; transform:translate(-50%,-50%); transition:width 0.6s, height 0.6s; }
+  .btn-primary:hover::after { width:300px; height:300px; }
+  .btn-primary:hover { background:var(--gold-l); }
+  .btn-ghost { background:transparent; color:var(--gold); padding:1rem 2.8rem; font-size:0.72rem; letter-spacing:2.5px; font-weight:500; border:0.5px solid var(--border2); font-family:'DM Sans',sans-serif; transition:all 0.3s; }
+  .btn-ghost:hover { background:var(--gold-faint); border-color:var(--border3); }
+
+  /* TICKER */
+  .ticker { overflow:hidden; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border); padding:0.9rem 0; background:var(--bg2); animation:fadeUp 0.8s ease 1s both; }
+  .ticker-inner { display:inline-flex; gap:3rem; animation:ticker 25s linear infinite; white-space:nowrap; }
+  .ticker-inner span { font-size:0.65rem; letter-spacing:2.5px; color:var(--text3); }
+  .ticker-inner strong { color:var(--gold); font-weight:400; }
+  .ticker-inner .up { color:#52C47A; }
+  .ticker-inner .dn { color:#E05252; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* STATS BAR */
+  .stats-bar { display:grid; grid-template-columns:repeat(2,1fr); border-bottom:0.5px solid var(--border); animation:fadeUp 0.8s ease 1.1s both; }
+  .stat-cell { padding:2.2rem 2rem; border-right:0.5px solid var(--border); text-align:center; }
+  .stat-cell:last-child { border-right:none; }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:2.4rem; color:var(--gold); font-weight:600; line-height:1; }
+  .stat-label { font-size:0.6rem; letter-spacing:2.5px; color:var(--text3); margin-top:0.4rem; }
+
+  /* FEATURED */
+  .featured-section { padding:5rem 3rem; }
+  .section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:2.5rem; }
+  .section-eyebrow { font-size:0.6rem; letter-spacing:4px; color:var(--gold); margin-bottom:0.5rem; }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; color:var(--text); }
+  .see-all { font-size:0.68rem; letter-spacing:2px; color:var(--text3); border-bottom:0.5px solid var(--text4); padding-bottom:2px; transition:color 0.2s; }
+  .see-all:hover { color:var(--gold); }
+  .items-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1px; background:var(--border); }
+  .item-card { background:var(--bg2); padding:0; overflow:hidden; transition:transform 0.3s; position:relative; }
+  .item-card:hover { transform:translateY(-3px); z-index:2; }
+  .item-card:hover .item-overlay { opacity:1; }
+  .item-img { width:100%; aspect-ratio:1; object-fit:cover; display:flex; align-items:center; justify-content:center; font-size:4rem; background:var(--bg3); position:relative; overflow:hidden; }
+  .item-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, transparent 60%, var(--bg2) 100%); }
+  .item-overlay { position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(6,6,10,0.7); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; z-index:3; }
+  .item-body { padding:1.2rem; }
+  .item-brand { font-size:0.6rem; letter-spacing:3px; color:var(--gold); margin-bottom:0.3rem; }
+  .item-name { font-size:0.95rem; color:var(--text); margin-bottom:0.8rem; font-weight:400; }
+  .item-footer { display:flex; align-items:center; justify-content:space-between; }
+  .item-price { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--text); font-weight:600; }
+  .item-badge { font-size:0.55rem; letter-spacing:1.5px; padding:3px 7px; }
+  .badge-auth { background:rgba(82,196,122,0.15); color:#52C47A; border:0.5px solid rgba(82,196,122,0.3); }
+  .badge-rare { background:rgba(192,132,252,0.15); color:#c084fc; border:0.5px solid rgba(192,132,252,0.3); }
+  .badge-hot { background:rgba(224,82,82,0.15); color:#E05252; border:0.5px solid rgba(224,82,82,0.3); }
+  .item-change { font-size:0.7rem; }
+  .change-up { color:var(--green); }
+  .change-dn { color:var(--red); }
+
+  /* HOW IT WORKS */
+  .how-section { padding:5rem 3rem; background:var(--bg2); border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border); }
+  .steps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; border:0.5px solid var(--border); margin-top:3rem; }
+  .step-card { padding:2.5rem 2rem; border-right:0.5px solid var(--border); position:relative; overflow:hidden; transition:background 0.3s; }
+  .step-card:last-child { border-right:none; }
+  .step-card:hover { background:var(--bg3); }
+  .step-num-bg { position:absolute; top:1rem; right:1.5rem; font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:700; color:var(--border); line-height:1; pointer-events:none; }
+  .step-circle { width:44px; height:44px; border:0.5px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:0.9rem; font-weight:500; margin-bottom:1.5rem; }
+  .step-title { font-size:0.75rem; letter-spacing:2.5px; color:var(--gold); margin-bottom:0.7rem; }
+  .step-text { font-size:0.8rem; color:var(--text2); line-height:1.8; font-weight:300; }
+
+  /* CATEGORIES */
+  .cat-section { padding:5rem 3rem; }
+  .cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .cat-card { border:0.5px solid var(--border); padding:3rem 2rem; text-align:center; position:relative; overflow:hidden; transition:border-color 0.3s, transform 0.3s; background:var(--bg2); }
+  .cat-card:hover { border-color:var(--border3); transform:translateY(-4px); }
+  .cat-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 70%); opacity:0; transition:opacity 0.3s; }
+  .cat-card:hover::before { opacity:1; }
+  .cat-icon { font-size:2.5rem; margin-bottom:1.2rem; display:block; }
+  .cat-name { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; color:var(--text); margin-bottom:0.4rem; }
+  .cat-count { font-size:0.65rem; letter-spacing:2px; color:var(--text3); margin-bottom:1.2rem; }
+  .cat-cagr { font-size:0.65rem; letter-spacing:1.5px; color:var(--gold); border:0.5px solid var(--border2); padding:0.3rem 0.8rem; display:inline-block; }
+
+  /* CTA BAND */
+  .cta-band { padding:5rem 3rem; text-align:center; background:var(--bg2); border-top:0.5px solid var(--border); position:relative; overflow:hidden; }
+  .cta-band::before { content:'TREASURE TRADE'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Cormorant Garamond',serif; font-size:12rem; font-weight:700; color:var(--border); letter-spacing:10px; white-space:nowrap; pointer-events:none; opacity:0.4; }
+  .cta-band h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3.5rem); font-weight:300; color:var(--gold); letter-spacing:2px; margin-bottom:1rem; position:relative; }
+  .cta-band p { color:var(--text2); margin-bottom:2.5rem; font-size:0.88rem; font-weight:300; line-height:1.8; position:relative; }
+  .waitlist-form { display:flex; max-width:440px; margin:0 auto; border:0.5px solid var(--border2); position:relative; }
+  .waitlist-input { flex:1; background:transparent; border:none; color:var(--text); padding:0.95rem 1.2rem; font-size:0.82rem; font-family:'DM Sans',sans-serif; outline:none; }
+  .waitlist-input::placeholder { color:var(--text3); }
+  .waitlist-submit { background:var(--gold); color:#06060A; border:none; padding:0.95rem 1.4rem; font-size:0.68rem; letter-spacing:2px; font-weight:500; font-family:'DM Sans',sans-serif; white-space:nowrap; transition:background 0.2s; }
+  .waitlist-submit:hover { background:var(--gold-l); }
+  #wl-msg { min-height:1.4rem; margin-top:1rem; font-size:0.78rem; letter-spacing:1px; color:var(--gold); position:relative; }
+
+  /* ===== MARKETPLACE PAGE ===== */
+  .market-page { padding-top:68px; min-height:100vh; }
+  .market-hero { background:var(--bg2); border-bottom:0.5px solid var(--border); padding:3rem; }
+  .market-hero h1 { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; color:var(--text); margin-bottom:0.5rem; }
+  .market-hero p { color:var(--text2); font-size:0.85rem; font-weight:300; }
+  .market-controls { display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap; align-items:center; }
+  .search-box { flex:1; min-width:200px; background:var(--bg3); border:0.5px solid var(--border); color:var(--text); padding:0.7rem 1rem; font-size:0.82rem; font-family:'DM Sans',sans-serif; outline:none; }
+  .search-box::placeholder { color:var(--text3); }
+  .search-box:focus { border-color:var(--border2); }
+  .filter-select { background:var(--bg3); border:0.5px solid var(--border); color:var(--text2); padding:0.7rem 1rem; font-size:0.75rem; font-family:'DM Sans',sans-serif; outline:none; letter-spacing:1px; }
+  .market-grid-wrap { padding:2.5rem 3rem; }
+  .market-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1px; background:var(--border); }
+
+  /* ===== CLOSET PAGE ===== */
+  .closet-page { padding-top:68px; min-height:100vh; }
+  .closet-header { background:var(--bg2); border-bottom:0.5px solid var(--border); padding:2.5rem 3rem; display:flex; align-items:center; justify-content:space-between; }
+  .closet-user-info { display:flex; align-items:center; gap:1.5rem; }
+  .user-avatar { width:56px; height:56px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#06060A; font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; }
+  .user-name { font-size:1.1rem; color:var(--text); font-weight:400; }
+  .user-handle { font-size:0.72rem; color:var(--text3); letter-spacing:1px; margin-top:2px; }
+  .closet-stats { display:flex; gap:2.5rem; }
+  .c-stat { text-align:center; }
+  .c-stat-val { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--gold); font-weight:600; }
+  .c-stat-label { font-size:0.6rem; letter-spacing:2px; color:var(--text3); margin-top:2px; }
+  .closet-body { padding:2.5rem 3rem; }
+  .closet-actions { display:flex; gap:1rem; margin-bottom:2rem; }
+  .closet-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1px; background:var(--border); }
+  .empty-closet { text-align:center; padding:5rem; color:var(--text3); font-size:0.85rem; font-weight:300; border:0.5px solid var(--border); }
+  .empty-closet p { margin-top:0.5rem; font-size:0.75rem; }
+
+  /* ===== AUTH MODAL ===== */
+  .modal-overlay { position:fixed; inset:0; background:rgba(6,6,10,0.9); z-index:200; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+  .modal-overlay.open { opacity:1; pointer-events:all; }
+  .modal { background:var(--bg2); border:0.5px solid var(--border2); padding:3rem; width:100%; max-width:440px; position:relative; animation:modalIn 0.3s ease; }
+  @keyframes modalIn { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-close { position:absolute; top:1.2rem; right:1.5rem; background:none; border:none; color:var(--text3); font-size:1.2rem; }
+  .modal-close:hover { color:var(--gold); }
+  .modal h2 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:var(--text); margin-bottom:0.4rem; }
+  .modal-sub { font-size:0.78rem; color:var(--text3); margin-bottom:2rem; font-weight:300; }
+  .form-group { margin-bottom:1.2rem; }
+  .form-label { font-size:0.65rem; letter-spacing:2px; color:var(--text3); margin-bottom:0.5rem; display:block; }
+  .form-input { width:100%; background:var(--bg3); border:0.5px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-size:0.85rem; font-family:'DM Sans',sans-serif; outline:none; transition:border-color 0.2s; }
+  .form-input:focus { border-color:var(--border2); }
+  .form-input::placeholder { color:var(--text4); }
+  .form-btn { width:100%; background:var(--gold); color:#06060A; border:none; padding:1rem; font-size:0.72rem; letter-spacing:2.5px; font-weight:500; font-family:'DM Sans',sans-serif; margin-top:0.5rem; transition:background 0.2s; }
+  .form-btn:hover { background:var(--gold-l); }
+  .modal-switch { text-align:center; margin-top:1.5rem; font-size:0.75rem; color:var(--text3); }
+  .modal-switch a { color:var(--gold); border-bottom:0.5px solid var(--gold-d); }
+  .form-error { font-size:0.72rem; color:var(--red); margin-top:0.5rem; min-height:1rem; }
+  .form-success { font-size:0.72rem; color:var(--green); margin-top:0.5rem; }
+
+  /* ADD ITEM MODAL */
+  .add-modal { max-width:520px; }
+
+  /* FOOTER */
+  footer { border-top:0.5px solid var(--border); padding:2.5rem 3rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; background:var(--bg2); }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.1rem; letter-spacing:4px; color:var(--gold); }
+  .footer-text { font-size:0.62rem; color:var(--text3); letter-spacing:1.5px; }
+  .footer-links { display:flex; gap:2rem; }
+  .footer-links a { font-size:0.65rem; letter-spacing:1.5px; color:var(--text3); transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+
+  /* TOAST */
+  .toast { position:fixed; bottom:2rem; right:2rem; background:var(--bg3); border:0.5px solid var(--border2); padding:1rem 1.5rem; font-size:0.78rem; color:var(--text); z-index:500; transform:translateY(20px); opacity:0; transition:all 0.3s; max-width:320px; }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast-gold { border-color:var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .fade-up { opacity:0; transform:translateY(24px); transition:opacity 0.7s, transform 0.7s; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    nav { padding:0 1.5rem; }
+    .nav-links { display:none; }
+    .hero { padding:6rem 1.5rem 3rem; }
+    .stats-bar { grid-template-columns:1fr 1fr; }
+    .cat-grid { grid-template-columns:1fr; }
+    .featured-section, .how-section, .cat-section, .cta-band { padding:3rem 1.5rem; }
+    .market-hero, .market-grid-wrap, .closet-header, .closet-body { padding:2rem 1.5rem; }
+    footer { flex-direction:column; text-align:center; }
+    .closet-header { flex-direction:column; gap:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="showPage('landing')" style="cursor:none">TREASURE<span>Trade</span></div>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('marketplace');return false">Marketplace</a>
+    <a href="#" onclick="showPage('closet');return false">My Closet</a>
+    <a href="#" onclick="document.getElementById('how-anchor').scrollIntoView({behavior:'smooth'});return false">How It Works</a>
+  </div>
+  <div class="nav-right" id="nav-auth-area">
+    <button class="nav-btn" onclick="openModal('login')">SIGN IN</button>
+    <button class="nav-btn solid" onclick="openModal('signup')">JOIN FREE</button>
+  </div>
+</nav>
+
+<!-- ===== LANDING PAGE ===== -->
+<div class="page active" id="page-landing">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span class="hero-dot"></span>INDIA'S FIRST AUTHENTICATED LUXURY RECOMMERCE</div>
+      <h1 class="hero-title">
+        <span class="line1">TREASURE</span>
+        <span class="line2">Trade</span>
+        <span class="line3">WWW.TREASURETRADE.IN</span>
+      </h1>
+      <p class="hero-desc">Where India's most coveted watches, handbags and sneakers find their next owner. Every piece authenticated. Every trade secured.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('marketplace')">EXPLORE MARKET</button>
+        <button class="btn-ghost" onclick="openModal('signup')">START TRADING</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker-content"></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar fade-up">
+    <div class="stat-cell"><div class="stat-num">ZERO</div><div class="stat-label">AUTHENTICATED RIVALS IN INDIA</div></div>
+    <div class="stat-cell"><div class="stat-num">100%</div><div class="stat-label">AUTHENTICATION GUARANTEE</div></div>
+  </div>
+
+  <!-- FEATURED LISTINGS -->
+  <section class="featured-section fade-up">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">TRENDING NOW</div>
+        <div class="section-title">Featured Listings</div>
+      </div>
+      <a href="#" class="see-all" onclick="showPage('marketplace');return false">View All →</a>
+    </div>
+    <div class="items-grid" id="featured-grid"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section fade-up" id="how-anchor">
+    <div class="section-eyebrow" style="text-align:center;margin-bottom:0.5rem">THE PROCESS</div>
+    <div class="section-title" style="text-align:center;font-size:2.5rem">How TreasureTrade Works</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num-bg">01</span>
+        <div class="step-circle">1</div>
+        <div class="step-title">LIST YOUR ITEM</div>
+        <div class="step-text">Add your watch, bag or sneaker to your Digital Closet. Upload photos and our experts verify authenticity within 48 hours.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num-bg">02</span>
+        <div class="step-circle">2</div>
+        <div class="step-title">GET AUTHENTICATED</div>
+        <div class="step-text">Certified experts physically inspect every item. Your piece gets the AUTH badge — unlocking full buyer trust.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num-bg">03</span>
+        <div class="step-circle">3</div>
+        <div class="step-title">TRADE OR SELL</div>
+        <div class="step-text">List at your price or accept offers. Escrow-secured payments, UPI supported, insured delivery to the buyer's door.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num-bg">04</span>
+        <div class="step-circle">4</div>
+        <div class="step-title">BUILD YOUR CLOSET</div>
+        <div class="step-text">Every authenticated piece adds to your live portfolio value and Fashion Clout Score — unlocking exclusive drops and events.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="cat-section fade-up">
+    <div class="section-eyebrow" style="margin-bottom:0.5rem">SHOP BY CATEGORY</div>
+    <div class="section-title">Three High-Growth Markets</div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterMarket('watches')">
+        <span class="cat-icon">⌚</span>
+        <div class="cat-name">Watches</div>
+        <div class="cat-count">ROLEX · OMEGA · AP · PATEK</div>
+
+      </div>
+      <div class="cat-card" onclick="filterMarket('handbags')">
+        <span class="cat-icon">👜</span>
+        <div class="cat-name">Handbags</div>
+        <div class="cat-count">LV · GUCCI · CHANEL · HERMÈS</div>
+
+      </div>
+      <div class="cat-card" onclick="filterMarket('sneakers')">
+        <span class="cat-icon">👟</span>
+        <div class="cat-name">Sneakers</div>
+        <div class="cat-count">JORDAN · YEEZY · OFF-WHITE · NB</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST CTA -->
+  <section class="cta-band fade-up">
+    <h2>Ride the Wave of Luxury.</h2>
+    <p>Be among India's first authenticated luxury traders.<br>Early members get priority access, reduced fees and exclusive drop invites.</p>
+    <div class="waitlist-form">
+      <input class="waitlist-input" type="email" id="wl-email" placeholder="your@email.com" />
+      <button class="waitlist-submit" onclick="handleWaitlist()">JOIN WAITLIST</button>
+    </div>
+    <p id="wl-msg"></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">TREASURE<span style="font-style:italic;font-weight:300">Trade</span></div>
+    <div class="footer-text">MUMBAI · DELHI · BENGALURU · INDIA'S PREMIUM RECOMMERCE</div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Authenticate</a>
+      <a href="#">Invest</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ===== MARKETPLACE PAGE ===== -->
+<div class="page" id="page-marketplace">
+  <div class="market-page">
+    <div class="market-hero">
+      <h1>Marketplace</h1>
+      <p>Authenticated luxury fashion — watches, handbags & sneakers. Every piece verified.</p>
+      <div class="market-controls">
+        <input class="search-box" type="text" placeholder="Search by brand, model..." id="market-search" oninput="renderMarket()" />
+        <select class="filter-select" id="market-cat" onchange="renderMarket()">
+          <option value="all">All Categories</option>
+          <option value="watches">Watches</option>
+          <option value="handbags">Handbags</option>
+          <option value="sneakers">Sneakers</option>
+        </select>
+        <select class="filter-select" id="market-sort" onchange="renderMarket()">
+          <option value="recent">Most Recent</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="market-grid-wrap">
+      <div class="market-grid" id="market-grid"></div>
+    </div>
+    <footer style="margin-top:2rem">
+      <div class="footer-logo">TREASURE<span style="font-style:italic;font-weight:300">Trade</span></div>
+      <div class="footer-text">© 2025 TREASURETRADE.IN · ALL RIGHTS RESERVED</div>
+      <div class="footer-links"><a href="#" onclick="showPage('landing');return false">Home</a></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== CLOSET PAGE ===== -->
+<div class="page" id="page-closet">
+  <div class="closet-page">
+    <div class="closet-header">
+      <div class="closet-user-info">
+        <div class="user-avatar" id="closet-avatar">?</div>
+        <div>
+          <div class="user-name" id="closet-username">Sign in to view your closet</div>
+          <div class="user-handle" id="closet-handle">@treasuretrade</div>
+        </div>
+      </div>
+      <div class="closet-stats">
+        <div class="c-stat"><div class="c-stat-val" id="closet-items-count">0</div><div class="c-stat-label">ITEMS</div></div>
+        <div class="c-stat"><div class="c-stat-val" id="closet-value">₹0</div><div class="c-stat-label">CLOSET VALUE</div></div>
+        <div class="c-stat"><div class="c-stat-val" id="closet-clout">0</div><div class="c-stat-label">CLOUT SCORE</div></div>
+      </div>
+    </div>
+    <div class="closet-body">
+      <div class="closet-actions">
+        <button class="btn-primary" onclick="openAddItem()">+ ADD ITEM</button>
+        <button class="btn-ghost">INSIGHTS</button>
+      </div>
+      <div class="closet-grid" id="closet-grid">
+        <div class="empty-closet" style="grid-column:1/-1">
+          <div style="font-size:2rem;margin-bottom:1rem">🔒</div>
+          Sign in to manage your Digital Closet
+          <p>Your authenticated collection lives here</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-logo">TREASURE<span style="font-style:italic;font-weight:300">Trade</span></div>
+      <div class="footer-text">© 2025 TREASURETRADE.IN</div>
+      <div class="footer-links"><a href="#" onclick="showPage('landing');return false">Home</a></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+    <h2 id="modal-title">Welcome back</h2>
+    <p class="modal-sub" id="modal-sub">Sign in to your TreasureTrade account</p>
+    <div id="login-form">
+      <div class="form-group">
+        <label class="form-label">EMAIL ADDRESS</label>
+        <input class="form-input" type="email" id="login-email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input class="form-input" type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <p class="form-error" id="login-error"></p>
+      <button class="form-btn" onclick="handleLogin()">SIGN IN</button>
+      <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('signup');return false">Join free</a></p>
+    </div>
+    <div id="signup-form" style="display:none">
+      <div class="form-group">
+        <label class="form-label">FULL NAME</label>
+        <input class="form-input" type="text" id="signup-name" placeholder="Arjun Sharma" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">EMAIL ADDRESS</label>
+        <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input class="form-input" type="password" id="signup-password" placeholder="Min 6 characters" />
+      </div>
+      <p class="form-error" id="signup-error"></p>
+      <button class="form-btn" onclick="handleSignup()">CREATE ACCOUNT</button>
+      <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('login');return false">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ITEM MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal add-modal">
+    <button class="modal-close" onclick="closeModal('add-modal')">✕</button>
+    <h2>Add to Closet</h2>
+    <p class="modal-sub">List your piece for authentication and trading</p>
+    <div class="form-group">
+      <label class="form-label">CATEGORY</label>
+      <select class="form-input" id="add-category">
+        <option value="watches">Watch</option>
+        <option value="handbags">Handbag</option>
+        <option value="sneakers">Sneakers</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">BRAND</label>
+      <input class="form-input" type="text" id="add-brand" placeholder="e.g. Rolex, Louis Vuitton, Nike" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">MODEL / NAME</label>
+      <input class="form-input" type="text" id="add-model" placeholder="e.g. Submariner Date, Neverfull MM" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">ASKING PRICE (₹)</label>
+      <input class="form-input" type="number" id="add-price" placeholder="e.g. 185000" />
+    </div>
+    <p class="form-error" id="add-error"></p>
+    <p class="form-success" id="add-success"></p>
+    <button class="form-btn" onclick="handleAddItem()">LIST FOR AUTHENTICATION</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ STATE ============
+let currentUser = null;
+let userCloset = [];
+let activeFilter = 'all';
+
+// ============ SAMPLE DATA ============
+const LISTINGS = [
+  {id:1,brand:'ROLEX',name:'Submariner Date',category:'watches',price:185000,badge:'auth',change:'+4.2%',up:true,emoji:'⌚'},
+  {id:2,brand:'LOUIS VUITTON',name:'Neverfull MM Monogram',category:'handbags',price:128000,badge:'auth',change:'+2.1%',up:true,emoji:'👜'},
+  {id:3,brand:'NIKE',name:'Air Jordan 1 Retro High OG',category:'sneakers',price:42000,badge:'hot',change:'+12.5%',up:true,emoji:'👟'},
+  {id:4,brand:'AUDEMARS PIGUET',name:'Royal Oak 41mm',category:'watches',price:820000,badge:'rare',change:'+1.8%',up:true,emoji:'⌚'},
+  {id:5,brand:'CHANEL',name:'Classic Flap Medium',category:'handbags',price:380000,badge:'auth',change:'-0.5%',up:false,emoji:'👜'},
+  {id:6,brand:'ADIDAS',name:'Yeezy 350 V2 Bone',category:'sneakers',price:28000,badge:'auth',change:'+8.3%',up:true,emoji:'👟'},
+  {id:7,brand:'OMEGA',name:'Speedmaster Moonwatch',category:'watches',price:95000,badge:'auth',change:'+3.1%',up:true,emoji:'⌚'},
+  {id:8,brand:'HERMÈS',name:'Birkin 30 Togo Leather',category:'handbags',price:1250000,badge:'rare',change:'+6.4%',up:true,emoji:'👜'},
+  {id:9,brand:'OFF-WHITE',name:'Nike Dunk Low x Off-White',category:'sneakers',price:95000,badge:'rare',change:'+22.1%',up:true,emoji:'👟'},
+  {id:10,brand:'PATEK PHILIPPE',name:'Nautilus 5711/1A',category:'watches',price:2800000,badge:'rare',change:'+9.2%',up:true,emoji:'⌚'},
+  {id:11,brand:'GUCCI',name:'GG Marmont Shoulder Bag',category:'handbags',price:68000,badge:'auth',change:'-1.2%',up:false,emoji:'👜'},
+  {id:12,brand:'NEW BALANCE',name:'550 White Green',category:'sneakers',price:18000,badge:'auth',change:'+5.7%',up:true,emoji:'👟'},
+];
+
+function formatPrice(p){
+  if(p>=100000) return '₹'+(p/100000).toFixed(1)+'L';
+  if(p>=1000) return '₹'+(p/1000).toFixed(0)+'K';
+  return '₹'+p;
+}
+
+// ============ RENDER ITEM CARD ============
+function itemCardHTML(item, showOverlay=true){
+  const badgeClass = item.badge==='auth'?'badge-auth':item.badge==='rare'?'badge-rare':'badge-hot';
+  const badgeLabel = item.badge==='auth'?'AUTH':item.badge==='rare'?'RARE':'HOT';
+  return `
+    <div class="item-card" onclick="showToast('${item.brand} ${item.name} — Coming soon in full launch!')">
+      <div class="item-img">
+        <span style="font-size:4rem;position:relative;z-index:1">${item.emoji}</span>
+        ${showOverlay?`<div class="item-overlay"><button class="btn-primary" style="font-size:0.65rem;padding:0.7rem 1.5rem">VIEW ITEM</button></div>`:''}
+      </div>
+      <div class="item-body">
+        <div class="item-brand">${item.brand}</div>
+        <div class="item-name">${item.name}</div>
+        <div class="item-footer">
+          <div class="item-price">${formatPrice(item.price)}</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+            <span class="item-badge ${badgeClass}">${badgeLabel}</span>
+            <span class="item-change ${item.up?'change-up':'change-dn'}">${item.change}</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ============ FEATURED GRID ============
+function renderFeatured(){
+  const grid = document.getElementById('featured-grid');
+  if(!grid) return;
+  grid.innerHTML = LISTINGS.slice(0,8).map(i=>itemCardHTML(i)).join('');
+}
+
+// ============ MARKETPLACE ============
+function renderMarket(){
+  const search = document.getElementById('market-search')?.value.toLowerCase()||'';
+  const cat = document.getElementById('market-cat')?.value||'all';
+  const sort = document.getElementById('market-sort')?.value||'recent';
+  let items = [...LISTINGS];
+  if(cat!=='all') items = items.filter(i=>i.category===cat);
+  if(search) items = items.filter(i=>(i.brand+i.name).toLowerCase().includes(search));
+  if(sort==='price-asc') items.sort((a,b)=>a.price-b.price);
+  if(sort==='price-desc') items.sort((a,b)=>b.price-a.price);
+  const grid = document.getElementById('market-grid');
+  if(grid) grid.innerHTML = items.length ? items.map(i=>itemCardHTML(i)).join('') : '<div class="empty-closet" style="grid-column:1/-1">No items found</div>';
+}
+
+function filterMarket(cat){
+  showPage('marketplace');
+  setTimeout(()=>{
+    const sel = document.getElementById('market-cat');
+    if(sel){sel.value=cat; renderMarket();}
+  },100);
+}
+
+// ============ TICKER ============
+function buildTicker(){
+  const el = document.getElementById('ticker-content');
+  if(!el) return;
+  const items = LISTINGS.map(i=>`<span>${i.brand} ${i.name} &nbsp;<strong>${formatPrice(i.price)}</strong>&nbsp;<span class="${i.up?'up':'dn'}">${i.change}</span></span><span>·</span>`);
+  const html = [...items,...items].join('');
+  el.innerHTML = html;
+}
+
+// ============ PARTICLES ============
+function buildParticles(){
+  const container = document.getElementById('particles');
+  if(!container) return;
+  const emojis = ['⌚','⌚','👜','👜','👟','👟','⌚','👜','👟'];
+  for(let i=0;i<22;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = Math.random()*100+'%';
+    p.style.fontSize = (1.1 + Math.random()*1.2)+'rem';
+    p.style.animationDuration = (5+Math.random()*9)+'s';
+    p.style.animationDelay = (Math.random()*8)+'s';
+    p.style.filter = 'grayscale(0.3) opacity(0.6)';
+    container.appendChild(p);
+  }
+}
+
+// ============ CLOSET ============
+function renderCloset(){
+  const grid = document.getElementById('closet-grid');
+  if(!grid) return;
+  if(!currentUser){
+    grid.innerHTML = `<div class="empty-closet" style="grid-column:1/-1"><div style="font-size:2rem;margin-bottom:1rem">🔒</div>Sign in to manage your Digital Closet<p>Your authenticated collection lives here</p></div>`;
+    return;
+  }
+  document.getElementById('closet-avatar').textContent = currentUser.name[0].toUpperCase();
+  document.getElementById('closet-username').textContent = currentUser.name;
+  document.getElementById('closet-handle').textContent = '@'+currentUser.name.toLowerCase().replace(' ','_');
+  document.getElementById('closet-items-count').textContent = userCloset.length;
+  const totalVal = userCloset.reduce((s,i)=>s+i.price,0);
+  document.getElementById('closet-value').textContent = formatPrice(totalVal);
+  document.getElementById('closet-clout').textContent = Math.min(99, userCloset.length*8+12);
+  if(!userCloset.length){
+    grid.innerHTML = `<div class="empty-closet" style="grid-column:1/-1"><div style="font-size:2rem;margin-bottom:1rem">✨</div>Your closet is empty<p>Add your first authenticated piece to get started</p></div>`;
+    return;
+  }
+  grid.innerHTML = userCloset.map(item=>`
+    <div class="item-card">
+      <div class="item-img"><span style="font-size:4rem;position:relative;z-index:1">${item.emoji}</span></div>
+      <div class="item-body">
+        <div class="item-brand">${item.brand}</div>
+        <div class="item-name">${item.model}</div>
+        <div class="item-footer">
+          <div class="item-price">${formatPrice(item.price)}</div>
+          <span class="item-badge badge-auth" style="font-size:0.52rem;padding:2px 6px">PENDING AUTH</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openAddItem(){
+  if(!currentUser){openModal('login');return;}
+  openModal('add-modal');
+}
+
+function handleAddItem(){
+  const cat = document.getElementById('add-category').value;
+  const brand = document.getElementById('add-brand').value.trim();
+  const model = document.getElementById('add-model').value.trim();
+  const price = parseInt(document.getElementById('add-price').value);
+  const err = document.getElementById('add-error');
+  const succ = document.getElementById('add-success');
+  err.textContent=''; succ.textContent='';
+  if(!brand||!model||!price){err.textContent='Please fill in all fields.';return;}
+  const emojis={watches:'⌚',handbags:'👜',sneakers:'👟'};
+  userCloset.push({brand:brand.toUpperCase(),model,price,category:cat,emoji:emojis[cat]});
+  succ.textContent='Item added! Our team will authenticate within 48 hours.';
+  setTimeout(()=>{closeModal('add-modal');renderCloset();succ.textContent='';
+    document.getElementById('add-brand').value='';
+    document.getElementById('add-model').value='';
+    document.getElementById('add-price').value='';
+  },1500);
+}
+
+// ============ AUTH ============
+function handleLogin(){
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  const err = document.getElementById('login-error');
+  err.textContent='';
+  if(!email||!pass){err.textContent='Please fill in all fields.';return;}
+  if(!email.includes('@')){err.textContent='Please enter a valid email.';return;}
+  // Simulate login (replace with Supabase auth)
+  currentUser = {name: email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()), email};
+  closeModal('auth-modal');
+  updateNavAuth();
+  renderCloset();
+  showToast('Welcome back, '+currentUser.name+'! ✦', true);
+}
+
+function handleSignup(){
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-password').value;
+  const err = document.getElementById('signup-error');
+  err.textContent='';
+  if(!name||!email||!pass){err.textContent='Please fill in all fields.';return;}
+  if(pass.length<6){err.textContent='Password must be at least 6 characters.';return;}
+  // Simulate signup (replace with Supabase auth)
+  currentUser = {name, email};
+  closeModal('auth-modal');
+  updateNavAuth();
+  renderCloset();
+  showToast('Welcome to TreasureTrade, '+name+'! ✦', true);
+}
+
+function updateNavAuth(){
+  const area = document.getElementById('nav-auth-area');
+  if(currentUser){
+    area.innerHTML = `
+      <span style="font-size:0.72rem;color:var(--text2);letter-spacing:1px">${currentUser.name}</span>
+      <button class="nav-btn" onclick="showPage('closet')">MY CLOSET</button>
+      <button class="nav-btn" onclick="logout()">SIGN OUT</button>`;
+  }
+}
+
+function logout(){
+  currentUser=null; userCloset=[];
+  document.getElementById('nav-auth-area').innerHTML=`
+    <button class="nav-btn" onclick="openModal('login')">SIGN IN</button>
+    <button class="nav-btn solid" onclick="openModal('signup')">JOIN FREE</button>`;
+  renderCloset();
+  showToast('Signed out successfully.');
+}
+
+// ============ PAGE ROUTING ============
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='marketplace') renderMarket();
+  if(name==='closet') renderCloset();
+}
+
+// ============ MODALS ============
+function openModal(type){
+  if(type==='add-modal'){
+    document.getElementById('add-modal').classList.add('open');
+    return;
+  }
+  const m = document.getElementById('auth-modal');
+  m.classList.add('open');
+  switchModal(type);
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+}
+
+function switchModal(type){
+  if(type==='login'){
+    document.getElementById('modal-title').textContent='Welcome back';
+    document.getElementById('modal-sub').textContent='Sign in to your TreasureTrade account';
+    document.getElementById('login-form').style.display='block';
+    document.getElementById('signup-form').style.display='none';
+  } else {
+    document.getElementById('modal-title').textContent='Join TreasureTrade';
+    document.getElementById('modal-sub').textContent='Create your free account and start trading';
+    document.getElementById('login-form').style.display='none';
+    document.getElementById('signup-form').style.display='block';
+  }
+}
+
+document.getElementById('auth-modal').addEventListener('click',function(e){if(e.target===this)closeModal('auth-modal');});
+document.getElementById('add-modal').addEventListener('click',function(e){if(e.target===this)closeModal('add-modal');});
+
+// ============ WAITLIST ============
+function handleWaitlist(){
+  const v=document.getElementById('wl-email').value;
+  const m=document.getElementById('wl-msg');
+  if(!v||!v.includes('@')){m.style.color='#E05252';m.textContent='Please enter a valid email.';return;}
+  m.style.color='var(--gold)';
+  m.textContent="You're on the list! Welcome to TreasureTrade. ✦";
+  document.getElementById('wl-email').value='';
+}
+
+// ============ TOAST ============
+function showToast(msg, gold=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(gold?' toast-gold':'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ============ CURSOR ============
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('button,a,.item-card,.cat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.opacity='0.8';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='0.5';});
+});
+
+// ============ SCROLL OBSERVER ============
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// ============ INIT ============
+buildParticles();
+buildTicker();
+renderFeatured();
+</script>
+</body>
+</html>
